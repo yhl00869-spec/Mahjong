@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#9f1239" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="YH 麻將" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>YH 麻將記帳</title>
+  <style>
+    :root{
+      --red:#b91c1c;
+      --red2:#7f1d1d;
+      --gold:#f59e0b;
+      --gold2:#fcd34d;
+      --cream:#fffaf0;
+      --green:#15803d;
+      --bg:#fff7ed;
+      --text:#3f2a1d;
+      --card:#ffffffee;
+      --shadow:0 16px 40px rgba(127,29,29,.18);
+      --radius:24px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(252,211,77,.22), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(220,38,38,.16), transparent 24%),
+        linear-gradient(180deg,#fff8ef,#fff1dc);
+      color:var(--text);
+    }
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:16px 14px 28px;
+    }
+    .hero{
+      background:linear-gradient(135deg,var(--red2),var(--red));
+      color:#fff;
+      border-radius:28px;
+      padding:18px 18px 16px;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:0;
+      z-index:5;
+    }
+    .hero-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand-badge{
+      width:48px;height:48px;border-radius:16px;
+      background:linear-gradient(135deg,#fff,#fde68a);
+      color:var(--red);
+      display:grid;place-items:center;
+      font-weight:900;
+      font-size:20px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .hero h1{
+      margin:0;
+      font-size:24px;
+      line-height:1.15;
+    }
+    .hero p{
+      margin:6px 0 0;
+      opacity:.92;
+      font-size:13px;
+    }
+    .install-tip{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:16px;
+      background:rgba(255,255,255,.12);
+      font-size:13px;
+      line-height:1.55;
+    }
+    .grid{
+      display:grid;
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (min-width:900px){
+      .grid{grid-template-columns:1.08fr .92fr;}
+    }
+    .card{
+      background:var(--card);
+      border:2px solid rgba(245,158,11,.28);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(8px);
+    }
+    .card-head{
+      padding:14px 16px;
+      background:linear-gradient(135deg,#fff4d4,#ffe3a3);
+      border-bottom:1px solid rgba(245,158,11,.25);
+      font-size:18px;
+      font-weight:800;
+      color:#8a3b00;
+    }
+    .card-body{padding:15px}
+    .field-grid{
+      display:grid;
+      gap:12px;
+      grid-template-columns:1fr 1fr;
+    }
+    .field-grid.one{grid-template-columns:1fr}
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    label{
+      font-size:13px;
+      font-weight:700;
+      color:#7c4a15;
+    }
+    input,select,button{
+      font:inherit;
+    }
+    input,select{
+      width:100%;
+      height:48px;
+      border-radius:16px;
+      border:2px solid #f5deb6;
+      background:#fff;
+      padding:0 14px;
+      color:var(--text);
+    }
+    .radio-wrap{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .radio{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:50px;
+      border-radius:18px;
+      border:2px solid #f5deb6;
+      background:#fff;
+      font-weight:800;
+      gap:8px;
+      cursor:pointer;
+    }
+    .radio.active{
+      border-color:#dc2626;
+      background:#fff1f2;
+      color:#991b1b;
+    }
+    .section-note{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:18px;
+      background:#fff7d8;
+      color:#7a4d12;
+      font-size:13px;
+      line-height:1.7;
+    }
+    .actions{
+      display:grid;
+      gap:10px;
+      grid-template-columns:1fr 1fr 1fr;
+      margin-top:14px;
+    }
+    .btn{
+      height:52px;
+      border:none;
+      border-radius:18px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .btn.primary{
+      background:linear-gradient(135deg,#b91c1c,#dc2626);
+      color:#fff;
+    }
+    .btn.gold{
+      background:linear-gradient(135deg,#f59e0b,#fcd34d);
+      color:#78350f;
+    }
+    .btn.light{
+      background:#fff;
+      color:#991b1b;
+      border:2px solid #fecaca;
+    }
+    .totals{
+      display:grid;
+      gap:10px;
+      grid-template-columns:1fr 1fr;
+    }
+    .total-box{
+      border-radius:22px;
+      padding:14px;
+      background:#fff;
+      border:2px solid #f1e0c5;
+    }
+    .total-box .name{
+      font-size:13px;
+      color:#8a6a47;
+      font-weight:700;
+    }
+    .total-box .money{
+      margin-top:8px;
+      font-size:30px;
+      font-weight:900;
+      letter-spacing:-.02em;
+    }
+    .win{color:var(--green); background:#f0fdf4; border-color:#ccebcf;}
+    .lose{color:#dc2626; background:#fef2f2; border-color:#fecaca;}
+    .even{color:#52525b; background:#fafaf9;}
+    .log-list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      max-height:560px;
+      overflow:auto;
+      padding-right:2px;
+    }
+    .log-item{
+      background:#fff;
+      border:1px solid #ecd8bd;
+      border-radius:20px;
+      padding:12px;
+    }
+    .log-top{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+      margin-bottom:8px;
+    }
+    .tag{
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      background:#fff1f2;
+      color:#991b1b;
+      border:1px solid #fecdd3;
+    }
+    .tag.gold{
+      background:#fff7d8;
+      color:#8a3b00;
+      border-color:#fde68a;
+    }
+    .log-summary{
+      font-size:13px;
+      color:#6b4b2a;
+      line-height:1.65;
+    }
+    .delta-list{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+    }
+    .delta{
+      border-radius:14px;
+      padding:8px 10px;
+      font-size:13px;
+      font-weight:800;
+      background:#fafaf9;
+      color:#44403c;
+    }
+    .delta.pos{background:#f0fdf4;color:var(--green)}
+    .delta.neg{background:#fef2f2;color:#dc2626}
+    .error{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      background:#fef2f2;
+      border:1px solid #fecaca;
+      color:#b91c1c;
+      font-size:13px;
+      font-weight:800;
+    }
+    .footer{
+      margin-top:14px;
+      text-align:center;
+      color:#8a6a47;
+      font-size:12px;
+    }
+    @media (max-width:640px){
+      .hero h1{font-size:22px}
+      .field-grid,.actions,.totals,.delta-list,.radio-wrap{grid-template-columns:1fr}
+      .brand-badge{width:44px;height:44px}
+      .total-box .money{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-badge">YH</div>
+          <div>
+            <h1>台灣麻將記帳</h1>
+            <p>底 / 台 / 莊家 / 連莊 / 自摸 / 放槍，一頁就能記完。</p>
+          </div>
+        </div>
+      </div>
+      <div class="install-tip">
+        手機捷徑圖示已設定為 <b>YH</b>。<br>
+        iPhone：Safari → 分享 → 加入主畫面。<br>
+        Android：Chrome → 選單 → 加到主畫面。
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="left">
+        <section class="card">
+          <div class="card-head">設定區</div>
+          <div class="card-body">
+            <div class="field-grid">
+              <div class="field"><label>玩家 1</label><input id="p0" value="東"></div>
+              <div class="field"><label>玩家 2</label><input id="p1" value="南"></div>
+              <div class="field"><label>玩家 3</label><input id="p2" value="西"></div>
+              <div class="field"><label>玩家 4</label><input id="p3" value="北"></div>
+            </div>
+            <div class="field-grid" style="margin-top:12px">
+              <div class="field"><label>底</label><input id="base" type="number" value="100"></div>
+              <div class="field"><label>每台金額</label><input id="taiPrice" type="number" value="20"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:14px">
+          <div class="card-head">每一把輸入</div>
+          <div class="card-body">
+            <div class="field-grid">
+              <div class="field">
+                <label>莊家</label>
+                <select id="dealer"></select>
+              </div>
+              <div class="field">
+                <label>連莊</label>
+                <input id="streak" type="number" value="0">
+              </div>
+              <div class="field">
+                <label>贏家</label>
+                <select id="winner"></select>
+              </div>
+              <div class="field">
+                <label>台數</label>
+                <input id="tai" type="number" value="1">
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <label>贏牌方式</label>
+              <div class="radio-wrap" style="margin-top:6px">
+                <button class="radio active" id="btnSelf" type="button">自摸</button>
+                <button class="radio" id="btnDiscard" type="button">放槍</button>
+              </div>
+            </div>
+
+            <div class="field" id="discarderWrap" style="margin-top:12px; display:none;">
+              <label>放槍者</label>
+              <select id="discarder"></select>
+            </div>
+
+            <div class="section-note">
+              規則：基本金額 = 底 + (台數 + 2×連莊) × 每台金額。<br>
+              放槍：放槍者賠贏家。自摸：其餘三家都賠贏家。<br>
+              莊家贏多拿一台，莊家輸多賠一台。
+            </div>
+
+            <div id="error" class="error" style="display:none"></div>
+
+            <div class="actions">
+              <button class="btn primary" id="addBtn" type="button">新增本把</button>
+              <button class="btn gold" id="undoBtn" type="button">刪除上一筆</button>
+              <button class="btn light" id="clearBtn" type="button">清空全部</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="right">
+        <section class="card">
+          <div class="card-head">即時戰況表</div>
+          <div class="card-body">
+            <div class="totals" id="totals"></div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:14px">
+          <div class="card-head">歷史對戰紀錄</div>
+          <div class="card-body">
+            <div class="log-list" id="logList"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="footer">YH Mahjong · 手機主畫面捷徑可用</div>
+  </div>
+
+  <script>
+    let winType = "selfDraw";
+    let records = [];
+
+    const pInputs = [0,1,2,3].map(i => document.getElementById("p"+i));
+    const dealerEl = document.getElementById("dealer");
+    const winnerEl = document.getElementById("winner");
+    const discarderEl = document.getElementById("discarder");
+    const discarderWrap = document.getElementById("discarderWrap");
+    const btnSelf = document.getElementById("btnSelf");
+    const btnDiscard = document.getElementById("btnDiscard");
+    const errorEl = document.getElementById("error");
+    const totalsEl = document.getElementById("totals");
+    const logListEl = document.getElementById("logList");
+
+    function getPlayers() {
+      return pInputs.map((el, idx) => el.value.trim() || ["東","南","西","北"][idx]);
+    }
+
+    function syncPlayerOptions() {
+      const players = getPlayers();
+      const currentDealer = dealerEl.value || players[0];
+      const currentWinner = winnerEl.value || players[0];
+      const currentDiscarder = discarderEl.value || players[1] || players[0];
+
+      [dealerEl, winnerEl, discarderEl].forEach(sel => sel.innerHTML = "");
+
+      players.forEach(name => {
+        const o1 = document.createElement("option");
+        o1.value = name; o1.textContent = name;
+        dealerEl.appendChild(o1);
+
+        const o2 = document.createElement("option");
+        o2.value = name; o2.textContent = name;
+        winnerEl.appendChild(o2);
+      });
+
+      players.forEach(name => {
+        const o3 = document.createElement("option");
+        o3.value = name; o3.textContent = name;
+        discarderEl.appendChild(o3);
+      });
+
+      dealerEl.value = players.includes(currentDealer) ? currentDealer : players[0];
+      winnerEl.value = players.includes(currentWinner) ? currentWinner : players[0];
+      discarderEl.value = players.includes(currentDiscarder) ? currentDiscarder : (players[1] || players[0]);
+      filterDiscarder();
+      render();
+    }
+
+    function filterDiscarder() {
+      const winner = winnerEl.value;
+      [...discarderEl.options].forEach(opt => {
+        opt.hidden = opt.value === winner;
+      });
+      if (discarderEl.value === winner) {
+        const first = [...discarderEl.options].find(opt => opt.value !== winner);
+        if (first) discarderEl.value = first.value;
+      }
+    }
+
+    function setWinType(type) {
+      winType = type;
+      btnSelf.classList.toggle("active", type === "selfDraw");
+      btnDiscard.classList.toggle("active", type === "discard");
+      discarderWrap.style.display = type === "discard" ? "block" : "none";
+    }
+
+    function formatMoney(value) {
+      return `${value > 0 ? "+" : ""}${value.toLocaleString()}`;
+    }
+
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.style.display = msg ? "block" : "none";
+    }
+
+    function getTotals(players) {
+      const totals = Object.fromEntries(players.map(p => [p, 0]));
+      records.forEach(r => {
+        players.forEach(p => totals[p] += r.delta[p] || 0);
+      });
+      return totals;
+    }
+
+    function addRecord() {
+      const players = getPlayers();
+      const base = Number(document.getElementById("base").value || 0);
+      const taiPrice = Number(document.getElementById("taiPrice").value || 0);
+      const streak = Number(document.getElementById("streak").value || 0);
+      const tai = Number(document.getElementById("tai").value || 0);
+      const dealer = dealerEl.value;
+      const winner = winnerEl.value;
+      const discarder = discarderEl.value;
+
+      if (new Set(players).size !== 4 || players.some(p => !p)) {
+        showError("玩家名稱不能重複，也不能空白。");
+        return;
+      }
+      if ([base, taiPrice, streak, tai].some(v => v < 0)) {
+        showError("底、台錢、連莊、台數都不能小於 0。");
+        return;
+      }
+      if (winType === "discard" && (!discarder || discarder === winner)) {
+        showError("請正確選擇放槍者。");
+        return;
+      }
+
+      showError("");
+      const totalTai = tai + 2 * streak;
+      const mainAmount = base + totalTai * taiPrice;
+      const delta = Object.fromEntries(players.map(p => [p, 0]));
+
+      if (winType === "discard") {
+        let amount = mainAmount;
+        if (winner === dealer || discarder === dealer) amount += taiPrice;
+        delta[winner] += amount;
+        delta[discarder] -= amount;
+      } else {
+        players.forEach(player => {
+          if (player === winner) return;
+          let amount = mainAmount;
+          if (winner === dealer || player === dealer) amount += taiPrice;
+          delta[winner] += amount;
+          delta[player] -= amount;
+        });
+      }
+
+      const summary = [
+        `莊家 ${dealer}`,
+        streak > 0 ? `連莊 ${streak}` : "無連莊",
+        `贏家 ${winner}`,
+        winType === "selfDraw" ? "自摸" : `放槍（${discarder}）`,
+        `原始台數 ${tai} 台`,
+        `計算台數 ${totalTai} 台`
+      ].join("｜");
+
+      records.unshift({
+        id: Date.now(),
+        type: winType,
+        summary,
+        delta
+      });
+      render();
+    }
+
+    function render() {
+      const players = getPlayers();
+      const totals = getTotals(players);
+
+      totalsEl.innerHTML = "";
+      players.forEach(name => {
+        const value = totals[name] || 0;
+        const box = document.createElement("div");
+        box.className = "total-box " + (value > 0 ? "win" : value < 0 ? "lose" : "even");
+        box.innerHTML = `
+          <div class="name">玩家</div>
+          <div style="font-size:26px;font-weight:900;margin-top:4px;">${name}</div>
+          <div class="money">${formatMoney(value)}</div>
+        `;
+        totalsEl.appendChild(box);
+      });
+
+      logListEl.innerHTML = "";
+      if (!records.length) {
+        logListEl.innerHTML = `<div class="log-item" style="text-align:center;color:#8a6a47;">還沒有紀錄，先新增第一把吧。</div>`;
+        return;
+      }
+
+      records.forEach((record, idx) => {
+        const item = document.createElement("div");
+        item.className = "log-item";
+        item.innerHTML = `
+          <div class="log-top">
+            <span class="tag">第 ${records.length - idx} 把</span>
+            <span class="tag gold">${record.type === "selfDraw" ? "自摸" : "放槍"}</span>
+          </div>
+          <div class="log-summary">${record.summary}</div>
+          <div class="delta-list">
+            ${players.map(name => {
+              const val = record.delta[name] || 0;
+              return `<div class="delta ${val > 0 ? "pos" : val < 0 ? "neg" : ""}">${name}：${formatMoney(val)}</div>`;
+            }).join("")}
+          </div>
+        `;
+        logListEl.appendChild(item);
+      });
+    }
+
+    btnSelf.addEventListener("click", () => setWinType("selfDraw"));
+    btnDiscard.addEventListener("click", () => setWinType("discard"));
+    winnerEl.addEventListener("change", filterDiscarder);
+    document.getElementById("addBtn").addEventListener("click", addRecord);
+    document.getElementById("undoBtn").addEventListener("click", () => { records = records.slice(1); render(); });
+    document.getElementById("clearBtn").addEventListener("click", () => { records = []; render(); });
+    pInputs.forEach(el => el.addEventListener("input", syncPlayerOptions));
+
+    setWinType("selfDraw");
+    syncPlayerOptions();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
